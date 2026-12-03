@@ -2,20 +2,21 @@ package main
 
 import "fmt"
 
-func hitungLuasLingkaran(r int, phi float32) float32 {
-	return float32(r) * float32(r) * phi
+const pi float32 = 3.14
+func hitungLuasLingkaran(r int) float32 {
+	return float32(r) * float32(r) * pi
 }
 
-func hitungKelilingLingkaran(r int, phi float32) float32 {
-	return 2 * phi * float32(r)
+func hitungKelilingLingkaran(r int) float32 {
+	return 2 * pi * float32(r)
 }
-func LuasKelilingLingkaran() (out1 float32, out2 float32) {
-	out1 = hitungLuasLingkaran(2, 3.14)
-	out2 = hitungKelilingLingkaran(7, 3.14)
+func LuasKelilingLingkaran(r int) (out1 float32, out2 float32) {
+	out1 = hitungLuasLingkaran(r)
+	out2 = hitungKelilingLingkaran(r)
 	return out1, out2
 }
 func main() {
-	luas, keliling := LuasKelilingLingkaran()
+	luas, keliling := LuasKelilingLingkaran(7)
 	fmt.Printf("Luas: %f, Keliling: %f", luas, keliling)
 
 }
