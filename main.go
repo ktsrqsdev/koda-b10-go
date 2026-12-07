@@ -1,22 +1,48 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
 
-const pi float32 = 3.14
-func hitungLuasLingkaran(r int) float32 {
-	return float32(r) * float32(r) * pi
-}
+	"github.com/ktsrqsdev/koda-b10-go/LuasKelilingLingkaran"
+	"github.com/ktsrqsdev/koda-b10-go/SegitigaTerbalik"
+	"github.com/ktsrqsdev/koda-b10-go/StructIdentity"
+)
 
-func hitungKelilingLingkaran(r int) float32 {
-	return 2 * pi * float32(r)
-}
-func LuasKelilingLingkaran(r int) (out1 float32, out2 float32) {
-	out1 = hitungLuasLingkaran(r)
-	out2 = hitungKelilingLingkaran(r)
-	return out1, out2
-}
 func main() {
-	luas, keliling := LuasKelilingLingkaran(7)
-	fmt.Printf("Luas: %f, Keliling: %f", luas, keliling)
+	iMenu := bufio.NewScanner(os.Stdin)
+	fmt.Println("1. Luas Keliling Lingkaran")
+	fmt.Println("2. Segitiga Terbalik")
+	fmt.Println("3. Struct")
+	fmt.Println("0. Keluar")
+	fmt.Print("Masukan nomor Menu: ")
+	iMenu.Scan()
+	menu, err := strconv.Atoi(iMenu.Text())
+		if err != nil {
+			fmt.Println("Masukan angka!")
+		}
 
+	switch menu {
+	case 1:
+		radius := bufio.NewScanner(os.Stdin)
+		fmt.Print("Masukan jari jari: ")
+		radius.Scan()
+		iRadius, _ := strconv.Atoi(radius.Text())
+		luas, keliling := LuasKelilingLingkaran.LuasKelilingLingkaran(iRadius)
+		fmt.Printf("Luas: %f, Keliling: %f \n", luas, keliling)
+	case 2:
+		tinggi := bufio.NewScanner(os.Stdin)
+		fmt.Print("Masukan tinggi: ")
+		tinggi.Scan()
+		iTinggi, _ := strconv.Atoi(tinggi.Text())
+		SegitigaTerbalik.SegitigaTerbalik(uint(iTinggi))
+	case 3:
+		StructIdentity.StructIdentity()
+	case 0:
+		return
+	default:
+		fmt.Println("Menu tidak ditemukan!")
+	}
 }
