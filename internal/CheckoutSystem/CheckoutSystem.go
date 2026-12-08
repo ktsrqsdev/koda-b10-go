@@ -6,7 +6,7 @@ import (
 )
 
 type PaymentMethod interface {
-	Pay(amount int) error
+	Pay(amounts []int) error
 }
 
 type BankPayment struct {
@@ -17,8 +17,10 @@ func NewBankPayment(bankName string) *BankPayment {
 	return &BankPayment{BankName: bankName}
 }
 
-func (b *BankPayment) Pay(amount int) error {
-	fmt.Printf("Membayar Rp%d menggunakan Bank %s\n", amount, b.BankName)
+func (b *BankPayment) Pay(amounts []int) error {
+	for _, amount := range amounts {
+		fmt.Printf("Membayar Rp%d menggunakan Bank %s\n", amount, b.BankName)
+	}
 	return nil
 }
 
@@ -30,8 +32,10 @@ func NewOnlinePayment(appName string) *OnlinePayment {
 	return &OnlinePayment{AppName: appName}
 }
 
-func (o *OnlinePayment) Pay(amount int) error {
-	fmt.Printf("Membayar Rp%d menggunakan Online %s\n", amount, o.AppName)
+func (o *OnlinePayment) Pay(amounts []int) error {
+	for _, amount := range amounts {
+		fmt.Printf("Membayar Rp%d menggunakan Online %s\n", amount, o.AppName)
+	}
 	return nil
 }
 
@@ -43,12 +47,14 @@ func NewFictionalPayment() *FictionalPayment {
 	return &FictionalPayment{Totals: []int{}}
 }
 
-func (f *FictionalPayment) Pay(amount int) error {
-	if amount <= 0 {
-		return errors.New("biaya pembayaran tidak boleh <= 0")
-	}
+func (f *FictionalPayment) Pay(amounts []int) error {
+	for _, amount := range amounts {
+		if amount <= 0 {
+			return errors.New("biaya pembayaran tidak boleh <= 0")
+		}
 
-	f.Totals = append(f.Totals, amount)
+		f.Totals = append(f.Totals, amount)
+	}
 	return nil
 }
 
@@ -64,12 +70,5 @@ func (f *FictionalPayment) ShowTotal() {
 }
 
 func Checkout(method PaymentMethod, prices []int) error {
-	for _, price := range prices {
-		err := method.Pay(price)
-		if err != nil {
-			return err
-		}
-	}
-
-	return nil
+	return method.Pay(prices)
 }

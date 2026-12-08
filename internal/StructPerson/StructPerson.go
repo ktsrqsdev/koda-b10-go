@@ -2,17 +2,16 @@ package StructPerson
 
 import (
 	"fmt"
-	"strings"
 )
 
 type Person struct {
 	Name    string
-	Address []string
+	Address string
 	Phone   string
 }
 
 // Constructor Func
-func NewPerson(name string, address []string, phone string) *Person {
+func NewPerson(name string, address string, phone string) *Person {
 	return &Person{
 		Name:    name,
 		Address: address,
@@ -22,8 +21,7 @@ func NewPerson(name string, address []string, phone string) *Person {
 
 // Method Getter
 func (p *Person) ShowPerson() {
-	addressJoin := strings.Join(p.Address, ", ")
-	fmt.Printf("Nama: %s\nAlamat: %s\nNo HP: %s\n", p.Name, addressJoin, p.Phone)
+	fmt.Printf("Nama: %s\nAlamat: %s\nNo HP: %s\n", p.Name, p.Address, p.Phone)
 }
 
 // Method Greet Person

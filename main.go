@@ -72,7 +72,7 @@ func main() {
 		FileReader.Test(".")
 		fmt.Println("selesai.")
 	case 7:
-		kautsar := StructPerson.NewPerson("Kautsar Qaris Septyawan", []string{"Dusun Mangga", "Jalan Sinar Baru", "Kota Tebas"}, "+6285721341245")
+		kautsar := StructPerson.NewPerson("Kautsar Qaris Septyawan", "Dusun Mangga, Jalan Sinar Baru, Kota Tebas", "+6285721341245")
 		kautsar.ShowPerson()
 		kautsar.GreetPerson()
 		kautsar.UpdatePerson("Jason Felix")
