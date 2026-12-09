@@ -7,9 +7,11 @@ import (
 	"strconv"
 
 	"github.com/ktsrqsdev/koda-b10-go/internal/ArraySlice"
+	"github.com/ktsrqsdev/koda-b10-go/internal/Channel"
 	"github.com/ktsrqsdev/koda-b10-go/internal/CheckoutSystem"
 	"github.com/ktsrqsdev/koda-b10-go/internal/FileReader"
 	"github.com/ktsrqsdev/koda-b10-go/internal/LuasKelilingLingkaran"
+	"github.com/ktsrqsdev/koda-b10-go/internal/MorningRoutine"
 	"github.com/ktsrqsdev/koda-b10-go/internal/SearchPerson"
 	"github.com/ktsrqsdev/koda-b10-go/internal/SegitigaTerbalik"
 	"github.com/ktsrqsdev/koda-b10-go/internal/StructIdentity"
@@ -26,6 +28,8 @@ func main() {
 	fmt.Println("6. File Reader")
 	fmt.Println("7. Struct Person")
 	fmt.Println("8. Checkout")
+	fmt.Println("9. Morning Routine")
+	fmt.Println("10. Channel")
 	fmt.Println("0. Keluar")
 	fmt.Print("Masukan nomor Menu: ")
 	iMenu.Scan()
@@ -100,6 +104,11 @@ func main() {
 
 		fmt.Println("=== Total ===")
 		fiktif.ShowTotal()
+	case 9:
+		MorningRoutine.RunMorningRoutine()
+		fmt.Println("Berangkat Kerja")
+	case 10:
+		Channel.Whiteboard()
 	case 0:
 		return
 	default:
